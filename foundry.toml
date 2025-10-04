@@ -1,0 +1,26 @@
+[profile.default]                       # Perfil de configuración por defecto
+
+src = "src"                             # Carpeta donde está el código fuente Solidity
+out = "out"                             # Carpeta donde se guardan los archivos compilados
+libs = ["lib"]                          # Carpeta(s) donde están las dependencias externas
+test = "tests"                          # Carpeta donde están los tests
+cache_path = "cache"                    # Carpeta para archivos de caché de compilación
+solc_version = "0.8.20"                 # Versión del compilador Solidity a usar
+
+optimizer = true                        # Activa el optimizador del compilador
+optimizer_runs = 200                    # Número de ejecuciones para el optimizador
+
+invariants_runs = 256                   # Número de ejecuciones para pruebas de invariantes
+invariants_depth = 15                   # Profundidad máxima de llamadas en pruebas de invariantes
+invariant_fail_on_revert = false        # Si es true, falla la prueba si hay un revert (aquí no falla)
+invariant_call_override = false         # Si es true, permite sobrescribir llamadas en invariantes
+
+verbosity = 2                           # Nivel de detalle en la salida (0=silencioso, 3=muy detallado)
+
+gas_limit = 9223372036854775807         # Límite máximo de gas para las transacciones de prueba
+gas_price = 20000000000                 # Precio del gas usado en las pruebas (en wei)
+
+remappings = [
+    "openzeppelin-contracts/=lib/openzeppelin-contracts/contracts/",
+    "forge-std/=lib/forge-std/src/"
+]                                        # Remapeo para importar ERC20 y Ownable desde OpenZeppelin
